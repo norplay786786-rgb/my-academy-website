@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جامعہ باری سلطانیہ کمپیوٹر اکیڈمی</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        /* ہیڈر سٹائلز */
+        header {
+            background: linear-gradient(135deg, #1a6fc4 0%, #004d99 100%);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-bottom: 5px solid #ffcc00;
+        }
+        
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-direction: column;
+        }
+        
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            border: 3px solid #ffcc00;
+        }
+        
+        .logo-circle span {
+            font-size: 42px;
+            font-weight: bold;
+            color: #1a6fc4;
+        }
+        
+        .academy-name {
+            font-size: 32px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+        
+        .academy-slogan {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        /* نیویگیشن */
+        nav {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            padding: 15px 0;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #004d99;
+            font-weight: 600;
+            padding: 15px 20px;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        
+        nav ul li a:hover {
+            background-color: #e6f2ff;
+        }
+        
+        /* ہیرو سیکشن */
+        .hero {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231a6fc4" opacity="0.1"/><path d="M0 0L100 100" stroke="%231a6fc4" stroke-width="1" opacity="0.2"/></svg>');
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            border: 1px solid #cce5ff;
+        }
+        
+        .hero h1 {
+            font-size: 36px;
+            color: #004d99;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #555;
+        }
+        
+        /* سیکشن سٹائلز */
+        section {
+            padding: 40px 0;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #004d99;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #1a6fc4, #004d99);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        /* About سیکشن */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, #1a6fc4, #004d99);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        /* کورسز سیکشن */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .course-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid #cce5ff;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .course-content {
+            padding: 25px;
+        }
+        
+        .course-content h3 {
+            color: #004d99;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ffcc00;
+        }
+        
+        .course-content p {
+            color: #666;
+        }
+        
+        /* Why Choose Us */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .feature {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border: 1px solid #cce5ff;
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: #004d99;
+            margin-bottom: 15px;
+        }
+        
+        /* رابطہ سیکشن */
+        .contact-info {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            border: 1px solid #cce5ff;
+        }
+        
+        .contact-details {
+            margin-top: 20px;
+        }
+        
+        .contact-details p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: #f0f8ff;
+            border-radius: 5px;
+        }
+        
+        .contact-details i {
+            margin-left: 10px;
+            color: #004d99;
+            font-size: 20px;
+            width: 25px;
+        }
+        
+        /* فوٹر */
+        footer {
+            background-color: #004d99;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 50px;
+            border-top: 5px solid #ffcc00;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 24px;
+            margin: 0 10px;
+            transition: opacity 0.3s ease;
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        .social-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        /* رسپانسو ڈیزائن */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .academy-name {
+                font-size: 26px;
+            }
+        }
+        
+        .urdu-text {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.8;
+        }
+        
+        .highlight {
+            background: #ffcc00;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .button {
+            display: inline-block;
+            background: #004d99;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .button:hover {
+            background: #003366;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- ہیڈر سیکشن -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <div class="logo-circle">
+                    <span>JBS</span>
+                </div>
+                <h1 class="academy-name">جامعہ باری سلطانیہ کمپیوٹر اکیڈمی</h1>
+                <p class="academy-slogan">ڈیجیٹل پاکستان کی طرف ایک قدم</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- نیویگیشن -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#home">ہوم</a></li>
+                <li><a href="#about">ہمارے بارے میں</a></li>
+                <li><a href="#courses">کورسز</a></li>
+                <li><a href="#why-us">ہمیں کیوں منتخب کریں</a></li>
+                <li><a href="#contact">رابطہ کریں</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- ہیرو سیکشن -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>جامعہ باری سلطانیہ کمپیوٹر اکیڈمی میں خوش آمدید</h1>
+            <p class="urdu-text">ہم طلباء کو جدید کمپیوٹر تعلیم اور آئی ٹی مہارتیں فراہم کرتے ہیں تاکہ وہ مستقبل کے لیے تیار ہو سکیں۔ ہمارے ساتھ شامل ہوں اور اپنے کیریئر میں کامیابی حاصل کریں۔</p>
+            <a href="#contact" class="button">ابھی داخلہ لیں</a>
+        </div>
+    </section>
+    
+    <!-- About سیکشن -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">ہمارے بارے میں</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="urdu-text">جامعہ باری سلطانیہ کمپیوٹر اکیڈمی ایک جدید اور معتبر تربیتی ادارہ ہے جو طلباء کو کمپیوٹر تعلیم اور آئی ٹی مہارتوں کے ذریعے مستقبل کے لیے تیار کرتا ہے۔</p>
+                    <p class="urdu-text">ہمارا مشق ہے کہ ہر طالب علم کو کمپیوٹر اور ڈیجیٹل مہارتیں سکھا کر انھیں خود مختار اور کامیاب بنایا جائے — چاہے وہ ملازمت کرنا چاہتے ہوں یا فری لانسنگ۔</p>
+                </div>
+                <div class="about-image">
+                    <p>ہر عمر اور پس منظر کے لیے معیاری کمپیوٹر تعلیم</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- کورسز سیکشن -->
+    <section id="courses" style="background-color: #f0f5ff;">
+        <div class="container">
+            <h2 class="section-title">ہمارے کورسز</h2>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-content">
+                        <h3>بنیادی کمپیوٹر کورس</h3>
+                        <p>MS Word, Excel, PowerPoint</p>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-content">
+                        <h3>ایڈوانسڈ ایکسل اور ڈیٹا مینجمنٹ</h3>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-content">
+                        <h3>گرافک ڈیزائننگ</h3>
+                        <p>Photoshop, CorelDraw, Illustrator</p>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-content">
+                        <h3>ویڈیو ایڈیٹنگ اور اینیمیشن بنیادیں</h3>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-content">
+                        <h3>ویب ڈیزائننگ</h3>
+                        <p>HTML, CSS, JavaScript</p>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-content">
+                        <h3>ڈیجیٹل مارکیٹنگ اور SEO</h3>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-content">
+                        <h3>ایمیزون ورچوئل اسسٹنٹ</h3>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-content">
+                        <h3>ای کامرس مہارتیں</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Why Choose Us سیکشن -->
+    <section id="why-us">
+        <div class="container">
+            <h2 class="section-title">ہمیں کیوں منتخب کریں</h2>
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">👨‍🏫</div>
+                    <h3>تجربہ کار instructors</h3>
+                    <p class="urdu-text">قابل اور تجربہ کار instructors سے سیکھیں</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💻</div>
+                    <h3>عملی تربیت</h3>
+                    <p class="urdu-text">ہاتھ سے کام کرنے والی، پراجیکٹ پر مبنی تعلیم</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💰</div>
+                    <h3>قابل رسائی فیس</h3>
+                    <p class="urdu-text">معقول قیمت پر معیاری تعلیم</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🔬</div>
+                    <h3>جدید لیب</h3>
+                    <p class="urdu-text">تازہ ترین کمپیوٹر سسٹمز اور سافٹ ویئر</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🚀</div>
+                    <h3>فری لانسنگ پر توجہ</h3>
+                    <p class="urdu-text">ایسی مہارتیں سیکھیں جو آپ کو کمانے میں مدد دیں</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- رابطہ سیکشن -->
+    <section id="contact" style="background-color: #f0f5ff;">
+        <div class="container">
+            <h2 class="section-title">ہم سے رابطہ کریں</h2>
+            <div class="contact-info">
+                <h3>ہمارے پاس آئیں</h3>
+                <div class="contact-details">
+                    <p>📍 <strong>پتہ:</strong> 771 G.B. Tehsil Pir Mahal, District Toba Tek Singh</p>
+                    <p>📞 <strong>فون:</strong> 0321-7838592</p>
+                    <p>👤 <strong>ڈائریکٹر:</strong> جنید (سینئر ڈائریکٹر)</p>
+                </div>
+                <a href="tel:03217838592" class="button">ابھی کال کریں</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- فوٹر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3>جامعہ باری سلطانیہ کمپیوٹر اکیڈمی</h3>
+                <p>بہتر مستقبل کے لیے طلباء کو ڈیجیٹل مہارتوں سے آراستہ کرنا</p>
+                <div class="social-links">
+                    <a href="#">📱</a>
+                    <a href="#">💬</a>
+                    <a href="#">📸</a>
+                </div>
+                <p>© 2023 جامعہ باری سلطانیہ کمپیوٹر اکیڈمی۔ تمام حقوق محفوظ ہیں۔</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
